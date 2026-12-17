@@ -1,0 +1,13 @@
+{
+  "name": "riya-desk",
+  "productName": "Riya Desk",
+  "version": "1.0.0",
+  "description": "Riya Desk Console: orders, callbacks and setup for your AI phone agent",
+  "main": "main.cjs",
+  "author": "Riya Desk",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "electron": "^39.8.10"
+  }
+}

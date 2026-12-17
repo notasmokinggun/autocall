@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Riya Desk</title>
+<meta name="description" content="Riya Desk builds and runs AI phone agents for Indian businesses. Every call answered in Hindi, English or Hinglish, every order sent to your counter. One monthly fee.">
+<meta name="theme-color" content="#f6f1e9">
+<link rel="icon" href="icon.png">
+<style>
+/*FONTS*/
+:root{
+  --paper:#f6f1e9;--paper-2:#efe7db;--ink:#1b1813;--ink-2:#4a4239;--muted:#6f655a;--line:#e2d8ca;
+  --accent:#c2410c;--accent-ink:#fffaf5;--accent-soft:#fbe6d8;--deep:#123c3f;--deep-ink:#eaf4f2;--deep-muted:#a9c6c3;
+  --ease-out:cubic-bezier(0.23,1,0.32,1);
+  --display:'Bricolage',ui-sans-serif,system-ui,sans-serif;--body:'Figtree',ui-sans-serif,system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#14120f;--paper-2:#1c1915;--ink:#f3ede4;--ink-2:#d3c9bc;--muted:#a3988b;--line:#2e2924;--accent:#f0753a;--accent-ink:#1b0e06;--accent-soft:#3a2216;--deep:#0e2a2c;--deep-ink:#e6f2f0;--deep-muted:#93b5b1}}
+:root[data-theme="dark"]{--paper:#14120f;--paper-2:#1c1915;--ink:#f3ede4;--ink-2:#d3c9bc;--muted:#a3988b;--line:#2e2924;--accent:#f0753a;--accent-ink:#1b0e06;--accent-soft:#3a2216;--deep:#0e2a2c;--deep-ink:#e6f2f0;--deep-muted:#93b5b1}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+::selection{background:var(--accent);color:var(--accent-ink)}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:650;font-size:16px;padding:14px 22px;border-radius:999px;border:1px solid transparent;transition:transform 160ms var(--ease-out),background-color 160ms ease;user-select:none;-webkit-user-select:none}
+.btn:active{transform:scale(0.97)}
+.btn-pri{background:var(--accent);color:var(--accent-ink)}
+.btn-sec{border-color:var(--line);color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.btn-pri:hover{background:color-mix(in oklab,var(--accent) 88%,black)}.btn-sec:hover{background:var(--paper-2)}}
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-0.025em;text-wrap:balance;margin:0}
+.num{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap" style="display:flex;align-items:center;justify-content:space-between;padding-top:20px;padding-bottom:20px">
+<a href="#" style="display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:750;font-size:21px;letter-spacing:-0.02em;text-decoration:none"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#c2410c"/><path d="M11 8.5h6.2c3.4 0 5.6 1.9 5.6 4.9 0 2.2-1.2 3.8-3.2 4.5l3.8 5.6h-3.6l-3.3-5.1H14v5.1h-3zM14 11.2v4.6h3c1.6 0 2.6-.9 2.6-2.3s-1-2.3-2.6-2.3z" fill="#fffaf5"/></svg>Riya Desk</a>
+<nav style="display:flex;align-items:center;gap:22px;font-size:15px;font-weight:550"><a href="#how" class="hide-sm" style="text-decoration:none;color:var(--ink-2)">How it works</a><a href="#pricing" class="hide-sm" style="text-decoration:none;color:var(--ink-2)">Pricing</a><a href="#start" class="btn btn-pri" style="padding:10px 18px;font-size:15px">Book a setup call</a></nav>
+</div>
+<style>@media (max-width:640px){.hide-sm{display:none}}</style>
+<div class="wrap" style="display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;padding-top:48px;padding-bottom:88px" id="hero">
+<div>
+<h1 style="font-size:clamp(42px,6.4vw,78px);line-height:1;letter-spacing:-0.035em">Your phone, answered by Riya. Every call, every order.</h1>
+<p style="margin:26px 0 0;font-size:20px;color:var(--ink-2);max-width:34ch">We build and run an AI calling agent for your business. It speaks Hindi, English and Hinglish, takes orders the way your staff would, and sends them straight to your counter.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:34px"><a href="#start" class="btn btn-pri">Book a free setup call</a><a href="#how" class="btn btn-sec">See how it works</a></div>
+<p style="margin:22px 0 0;font-size:15px;color:var(--muted)">One monthly fee. Setup, voice, tuning and support included.</p>
+</div>
+<div class="call" aria-label="Example phone order">
+<div class="call-top"><span class="live"></span><span>Incoming call · Joy Cafe</span><span class="num" style="margin-left:auto">00:41</span></div>
+<div class="b c" style="--d:0">Hi, do cold coffee aur ek veg sandwich milega?</div>
+<div class="b r" style="--d:1">Haan ji. Counter se pickup karenge ya delivery chahiye?</div>
+<div class="b c" style="--d:2">Third floor pe bhej do.</div>
+<div class="b r" style="--d:3">Done, third floor. Total <span class="num">₹330</span>. Aapka naam?</div>
+<div class="b c" style="--d:4">Priya.</div>
+<div class="tick" style="--d:5"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Order <span class="num">#104</span> sent to the counter</div>
+</div>
+</div>
+<style>
+.call{background:var(--paper-2);border:1px solid var(--line);border-radius:28px;padding:18px;display:flex;flex-direction:column;gap:8px;box-shadow:0 24px 48px -24px rgba(60,35,10,.28)}
+.call-top{display:flex;align-items:center;gap:9px;font-size:13.5px;font-weight:600;color:var(--muted);padding:2px 6px 8px}
+.live{width:8px;height:8px;border-radius:50%;background:#2f9e44;box-shadow:0 0 0 0 rgba(47,158,68,.5);animation:pulse 2s ease-out infinite}
+@keyframes pulse{to{box-shadow:0 0 0 8px rgba(47,158,68,0)}}
+.b{max-width:85%;padding:10px 15px;border-radius:18px;font-size:15.5px;line-height:1.45}
+.b.c{background:var(--paper);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:6px}
+.b.r{background:var(--accent);color:var(--accent-ink);align-self:flex-end;border-bottom-right-radius:6px}
+.tick{display:flex;align-items:center;gap:8px;align-self:center;margin-top:6px;font-size:14px;font-weight:650;color:#2b8a3e;background:color-mix(in oklab,#2f9e44 14%,transparent);padding:7px 13px;border-radius:999px}
+.b,.tick{animation:bub 420ms var(--ease-out) both;animation-delay:calc(var(--d) * 520ms + 300ms)}
+@keyframes bub{from{opacity:0;transform:translateY(8px) scale(.98);filter:blur(2px)}}
+@media (prefers-reduced-motion:reduce){.b,.tick{animation:fade 200ms ease both;animation-delay:0ms}.live{animation:none}@keyframes fade{from{opacity:0}}}
+@media (max-width:860px){#hero{grid-template-columns:1fr!important;gap:40px!important;padding-top:24px!important}}
+</style>
+</header>
+
+<section style="background:var(--deep);color:var(--deep-ink);padding:96px 0">
+<div class="wrap" style="display:grid;grid-template-columns:.9fr 1.1fr;gap:64px" id="what">
+<h2 style="font-size:clamp(32px,4.2vw,50px);line-height:1.05">A front desk that never misses a ring, built around how your shop already works.</h2>
+<ul class="feat">
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h9M5 17h6"/><path d="m15 15 2 2 4-4"/></svg><div><h3>Speaks like your best staff</h3><p>Natural Hinglish, switching between Hindi and English mid sentence, in a warm Indian voice.</p></div></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg><div><h3>Takes real orders from your real menu</h3><p>Confirms items, quantities and prices, asks pickup or delivery, and never offers what you don't sell.</p></div></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><div><h3>Lands on your counter</h3><p>Orders reach your POS or the Riya Desk app with the caller's number saved, ready to prepare and dispatch.</p></div></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><div><h3>Hands over when it should</h3><p>Complaints and odd requests become a callback card: "We've noted your number, and a staff member will call you shortly."</p></div></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><div><h3>Checks before it commits</h3><p>Every order is checked against your menu, floors, hours and limits before it is placed. If something doesn't match, Riya asks again instead of guessing.</p></div></li>
+</ul>
+</div>
+<style>
+.feat{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.feat li{display:grid;grid-template-columns:28px 1fr;gap:18px;padding:22px 0;border-top:1px solid color-mix(in oklab,var(--deep-ink) 16%,transparent)}
+.feat li:first-child{border-top:0;padding-top:4px}
+.feat svg{width:26px;height:26px;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-top:3px}
+.feat h3{font-size:21px;letter-spacing:-0.015em}
+.feat p{margin:6px 0 0;color:var(--deep-muted);max-width:56ch}
+@media (max-width:860px){#what{grid-template-columns:1fr!important;gap:36px!important}}
+</style>
+</section>
+
+<section id="how" style="padding:104px 0 96px">
+<div class="wrap">
+<h2 style="font-size:clamp(32px,4.2vw,50px);line-height:1.05;max-width:18ch">Done for you, from first call to every call after.</h2>
+<ol class="steps">
+<li><span class="num">1</span><h3>Setup call</h3><p>We learn your menu, prices, hours, delivery rules and how you like the phone answered.</p></li>
+<li><span class="num">2</span><h3>We build your Riya</h3><p>Your agent, voice, greeting and order flow, tested on practice calls before a customer ever hears it.</p></li>
+<li><span class="num">3</span><h3>Live on your number</h3><p>Riya answers your existing line. Your staff get the Riya Desk app on phone and computer.</p></li>
+<li><span class="num">4</span><h3>Better every week</h3><p>We review calls, update menus and offers when you ask, and fix anything that sounds off.</p></li>
+</ol>
+</div>
+<style>
+.steps{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;position:relative}
+.steps li{position:relative;padding-top:58px}
+.steps li span{position:absolute;top:0;left:0;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-weight:750;font-family:var(--display)}
+.steps li:not(:last-child)::after{content:"";position:absolute;top:20px;left:52px;right:-16px;height:1px;background:var(--line)}
+.steps h3{font-size:20px;letter-spacing:-0.015em}
+.steps p{margin:8px 0 0;color:var(--ink-2);font-size:16px}
+@media (max-width:860px){.steps{grid-template-columns:1fr 1fr;row-gap:40px}.steps li::after{display:none}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}}
+</style>
+</section>
+
+<section style="padding:0 0 104px">
+<div class="wrap pilot">
+<div>
+<h2 style="font-size:clamp(28px,3.4vw,40px);line-height:1.1">Running today at Joy Cafe.</h2>
+<p>Riya started as the phone line for Joy Cafe, an office cafe that delivers to the floors of its building. Customers call, order in Hinglish, pick counter pickup or delivery to their floor, and the order appears on the cafe's billing screen with the floor printed on the bill.</p>
+<p>Floors the cafe doesn't serve are politely refused, and anything Riya can't settle becomes a callback for staff with the caller's number already saved.</p>
+</div>
+<div class="who">
+<h3>Built for any business where a missed call is a missed sale</h3>
+<p>Cafes and cloud kitchens · Restaurants · Clinics and labs · Salons and spas · Pharmacies · Grocery delivery · Coaching institutes · Service and repair shops</p>
+</div>
+</div>
+<style>
+.pilot{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:start}
+.pilot p{color:var(--ink-2);max-width:60ch;margin:16px 0 0}
+.who{border-top:2px solid var(--ink);padding-top:18px}
+.who h3{font-size:19px;letter-spacing:-0.01em}
+.who p{margin-top:10px;color:var(--ink-2);line-height:1.9}
+@media (max-width:860px){.pilot{grid-template-columns:1fr}}
+</style>
+</section>
+
+<section id="pricing" style="background:var(--paper-2);padding:96px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+<div class="wrap">
+<h2 style="font-size:clamp(32px,4.2vw,50px);line-height:1.05">One monthly fee. No lock-in.</h2>
+<p style="color:var(--ink-2);margin:14px 0 0;max-width:56ch">Setup, voice, tuning and support are included in every plan. Cancel any time before your next billing date.</p>
+<div class="plans">
+<div class="plan"><h3>Starter</h3><p class="price num">₹4,999<small>/month</small></p><p class="cap">Up to 300 calls a month</p><ul><li>One AI agent on one line</li><li>Hindi, English and Hinglish</li><li>Orders and callbacks in the Riya Desk app</li><li>Menu changes live within 24 hours</li><li>WhatsApp support</li></ul><a class="btn btn-sec" href="#start">Start with Starter</a></div>
+<div class="plan hot"><h3>Growth</h3><p class="price num">₹11,999<small>/month</small></p><p class="cap">Up to 1,000 calls a month</p><ul><li>Everything in Starter</li><li>Connects to your POS or Google Sheet</li><li>Your own voice, greeting and rules</li><li>Weekly call review and tuning</li><li>Up to 3 staff devices</li></ul><a class="btn btn-pri" href="#start">Start with Growth</a></div>
+<div class="plan"><h3>Business</h3><p class="price">Custom</p><p class="cap">Several outlets or high volume</p><ul><li>Several lines and branches</li><li>Outbound reminder and follow-up calls</li><li>Custom integrations</li><li>Dedicated account manager</li><li>Priority support</li></ul><a class="btn btn-sec" href="#start">Talk to us</a></div>
+</div>
+<p style="color:var(--muted);font-size:14px;margin:22px 0 0">Calls above your plan are billed at ₹3 each. Prices exclude GST. Setup fee waived for early customers.</p>
+</div>
+<style>
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.plan{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column}
+.plan.hot{border-color:var(--accent);box-shadow:0 18px 40px -22px color-mix(in oklab,var(--accent) 55%,transparent)}
+.plan h3{font-size:20px}
+.price{font-family:var(--display);font-size:42px;font-weight:750;letter-spacing:-0.03em;margin:14px 0 0;line-height:1}
+.price small{font-family:var(--body);font-size:15px;font-weight:500;color:var(--muted);letter-spacing:0;margin-left:4px}
+.cap{color:var(--muted);font-size:15px;margin:8px 0 0}
+.plan ul{list-style:none;padding:0;margin:22px 0 26px;display:grid;gap:10px;font-size:15.5px}
+.plan li{display:grid;grid-template-columns:18px 1fr;gap:10px}
+.plan li::before{content:"";width:14px;height:8px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg) translate(1px,6px)}
+.plan .btn{margin-top:auto;justify-content:center}
+@media (max-width:860px){.plans{grid-template-columns:1fr}}
+</style>
+</section>
+
+<section style="padding:96px 0">
+<div class="wrap faqwrap">
+<h2 style="font-size:clamp(28px,3.4vw,40px);line-height:1.1">Good to know.</h2>
+<div class="faq">
+<details><summary>Do I need new hardware?</summary><p>No. Riya answers your existing number through call forwarding, or through a dedicated Android handset we configure and hand over to you.</p></details>
+<details><summary>What if Riya gets an order wrong?</summary><p>Every order is checked against your menu and rules before it is placed, and your staff can accept, reject or call back any order from the app. We review calls every week and fix the cause.</p></details>
+<details><summary>How do I change my menu or prices?</summary><p>Edit it in the Riya Desk app, or send the change to us on WhatsApp. It's used on the next call.</p></details>
+<details><summary>Which languages does Riya speak?</summary><p>Hindi, English and Hinglish today. Tell us on the setup call if your customers need another language.</p></details>
+<details><summary>Is there a lock-in?</summary><p>No. Plans are month to month.</p></details>
+</div>
+</div>
+<style>
+.faqwrap{display:grid;grid-template-columns:.7fr 1.3fr;gap:56px}
+.faq details{border-bottom:1px solid var(--line);padding:4px 0}
+.faq summary{cursor:pointer;list-style:none;font-weight:650;font-size:18px;padding:16px 0;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";width:10px;height:10px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform 200ms var(--ease-out);flex:none;margin-top:6px}
+.faq details[open] summary::after{transform:rotate(-135deg);margin-top:10px}
+.faq p{margin:0 0 18px;color:var(--ink-2);max-width:62ch}
+@media (max-width:860px){.faqwrap{grid-template-columns:1fr;gap:20px}}
+</style>
+</section>
+
+<section id="apps" style="padding:0 0 96px">
+<div class="wrap" style="border-top:1px solid var(--line);padding-top:56px;display:flex;flex-wrap:wrap;gap:28px;align-items:end;justify-content:space-between">
+<div><h2 style="font-size:clamp(26px,3vw,34px)">The Riya Desk app</h2><p style="color:var(--ink-2);margin:10px 0 0;max-width:52ch">See live orders, call back customers, update your menu and practice with your agent. On Mac, Windows and Android.</p></div>
+<div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn btn-sec" href="https://github.com/notasmokinggun/riyadesk/releases/latest">Download for Mac</a><a class="btn btn-sec" href="https://github.com/notasmokinggun/riyadesk/releases/latest">Download for Windows</a><a class="btn btn-sec" href="https://github.com/notasmokinggun/riyadesk/releases/latest">Download for Android</a></div>
+</div>
+</section>
+
+<section id="start" style="background:var(--deep);color:var(--deep-ink);padding:96px 0">
+<div class="wrap start">
+<div>
+<h2 style="font-size:clamp(32px,4.2vw,50px);line-height:1.05">Book a free setup call.</h2>
+<p style="color:var(--deep-muted);margin:16px 0 0;max-width:40ch">Tell us about your business. We'll call you back, show you Riya on a live line, and suggest the plan that fits.</p>
+</div>
+<form class="form" id="lead" data-to="" onsubmit="event.preventDefault();var f=this,b=['Business: '+f.biz.value,'Type: '+f.kind.value,'City: '+f.city.value,'Phone: '+f.phone.value,'Calls a day: '+f.calls.value,'',f.note.value].join('\n');location.href='mailto:'+f.dataset.to+'?subject='+encodeURIComponent('Riya Desk setup call: '+f.biz.value)+'&body='+encodeURIComponent(b);">
+<label>Business name<input name="biz" required autocomplete="organization"></label>
+<div class="two"><label>Type<select name="kind"><option>Cafe or restaurant</option><option>Clinic or lab</option><option>Salon or spa</option><option>Pharmacy or grocery</option><option>Other</option></select></label><label>City<input name="city" autocomplete="address-level2"></label></div>
+<div class="two"><label>Phone<input name="phone" required type="tel" autocomplete="tel" inputmode="tel"></label><label>Calls a day<select name="calls"><option>Under 30</option><option>30 to 100</option><option>Over 100</option></select></label></div>
+<label>Anything we should know?<textarea name="note" rows="3"></textarea></label>
+<button class="btn btn-pri" type="submit" style="justify-content:center;border:0;cursor:pointer;font-family:inherit">Request my setup call</button>
+</form>
+</div>
+<style>
+.start{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px}
+.form{display:grid;gap:14px}
+.form label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--deep-muted)}
+.form input,.form select,.form textarea{font:inherit;font-size:16px;color:var(--deep-ink);background:color-mix(in oklab,var(--deep-ink) 8%,transparent);border:1px solid color-mix(in oklab,var(--deep-ink) 20%,transparent);border-radius:12px;padding:12px 14px;width:100%;caret-color:var(--accent);transition:border-color 160ms ease}
+.form select option{color:#1b1813}
+.form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:var(--accent)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:860px){.start{grid-template-columns:1fr;gap:32px}.two{grid-template-columns:1fr}}
+</style>
+</section>
+
+<footer>
+<div class="wrap" style="padding-top:28px;padding-bottom:calc(36px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:var(--muted);font-size:14px">
+<div><b style="color:var(--ink);font-family:var(--display)">Riya Desk</b> · AI calling agents, run for you</div>
+<div>Made in India</div>
+</div>
+</footer>
+</body>
+</html>

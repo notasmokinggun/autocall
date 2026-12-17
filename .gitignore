@@ -1,0 +1,9 @@
+node_modules/
+desktop/out/
+desktop/ui/
+android/build/
+android/assets/index.html
+app/dist/
+*.keystore
+*.jks
+shot-*.png

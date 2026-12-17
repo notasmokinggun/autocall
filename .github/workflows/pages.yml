@@ -1,0 +1,17 @@
+name: Website
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", "fonts.css", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+permissions: { contents: read, pages: write, id-token: write }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages }
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -c "s=open('site/src.html').read();f=open('fonts.css').read();open('site/index.html','w').write(s.replace('/*FONTS*/',f))"
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site }
+      - uses: actions/deploy-pages@v4
