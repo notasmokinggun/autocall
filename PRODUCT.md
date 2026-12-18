@@ -16,7 +16,7 @@ Autocall is a done-for-you AI phone agent sold B2B for a monthly fee. The team b
 Autocall is set up and run for the business, not a DIY tool. Two services under one brand: Autocall Phone for small businesses (one Android phone, everything stored on the phone) and Autocall Business for larger businesses (managed agent plus the desktop console, POS link). Speaks Hindi, English and Hinglish. Every order is checked against the business's menu and rules before it is placed.
 
 ## Brand commitments
-- The brand name is Autocall, always. The name "Riya Desk" must never appear anywhere.
+- The brand name is Autocall, always. No other product name is used anywhere.
 - First live pilot: Joy Cafe. Pricing in rupees, monthly, ex-GST.
 
 ## Stack
