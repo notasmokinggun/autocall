@@ -1,4 +1,4 @@
-name: Riya Desk (Mac and Windows)
+name: Autocall (Mac and Windows)
 on:
   push:
     tags: ["v*"]
@@ -31,8 +31,8 @@ jobs:
         run: |
           cd desktop/out
           for a in arm64 x64; do
-            codesign --force --deep -s - "Riya Desk-darwin-$a/Riya Desk.app"
-            ditto -c -k --keepParent "Riya Desk-darwin-$a/Riya Desk.app" "RiyaDesk-mac-$a.zip"
+            codesign --force --deep -s - "Autocall-darwin-$a/Autocall.app"
+            ditto -c -k --keepParent "Autocall-darwin-$a/Autocall.app" "Autocall-mac-$a.zip"
           done
       - uses: actions/upload-artifact@v4
         with: { name: mac, path: desktop/out/*.zip }

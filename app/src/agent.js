@@ -1,7 +1,7 @@
-// Riya Desk agent engine.
+// Autocall agent engine.
 // Two brains: Claude (when an Anthropic key is set) and a built-in offline engine
 // for demos. Both go through the same checks before an order is accepted,
-// so Riya never places an order for an item, floor or quantity that isn't allowed.
+// so the agent never places an order for an item, floor or quantity that isn't allowed.
 import Anthropic from "@anthropic-ai/sdk";
 
 export const MODEL_DEFAULT = "claude-haiku-5-5";

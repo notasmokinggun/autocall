@@ -1,14 +1,15 @@
 import { ClaudeBrain, OfflineBrain, MODEL_DEFAULT, servedText, isOpen } from "./agent.js";
 
 // ---------------- state ----------------
-const KEY = "riyadesk.v1";
+const KEY = "autocall.v1";
+try { const old = localStorage.getItem("riyadesk.v1"); if (old && !localStorage.getItem(KEY)) { localStorage.setItem(KEY, old); localStorage.removeItem("riyadesk.v1"); } } catch {}
 const uid = () => Math.random().toString(36).slice(2, 10);
 const now = () => new Date().toISOString();
 
 function seed() {
   return {
     business: { name: "Joy Cafe", type: "Cafe", city: "", phone: "" },
-    agent: { name: "Riya", feminine: true, greeting: "Namaste, Joy Cafe se Riya bol rahi hoon. Kya order karna chahenge?", handover: "We have noted your number, and a staff member will call you shortly.", extra: "", voiceLang: "hi-IN" },
+    agent: { name: "Asha", feminine: true, greeting: "Namaste, Joy Cafe se Asha bol rahi hoon. Kya order karna chahenge?", handover: "We have noted your number, and a staff member will call you shortly.", extra: "", voiceLang: "hi-IN" },
     rules: { pickup: true, delivery: true, maxFloor: 10, basements: 1, openFrom: "08:00", openTo: "22:00", minOrder: 0, maxQty: 20, payment: "cash or UPI on delivery" },
     menu: [
       { id: uid(), name: "Cold Coffee", price: 120, aliases: ["cold coffee", "iced coffee"] },
@@ -60,7 +61,7 @@ async function checkUpdate(loud) {
     const r = await fetch(UPDATE_URL + "?t=" + Date.now(), { cache: "no-store" });
     const d = await r.json();
     if (d.version && newer(String(d.version), APP_VERSION)) {
-      const bar = $("#update"); bar.innerHTML = `Autocall Riya Desk ${esc(String(d.version))} is ready. <a href="${RELEASES_URL}" target="_blank" rel="noopener">Download the update</a>`; bar.hidden = false;
+      const bar = $("#update"); bar.innerHTML = `Autocall ${esc(String(d.version))} is ready. <a href="${RELEASES_URL}" target="_blank" rel="noopener">Download the update</a>`; bar.hidden = false;
     } else if (loud) toast("You're on the latest version");
   } catch { if (loud) toast("Couldn't check for updates right now"); }
 }
@@ -70,7 +71,7 @@ const VIEWS = {
   today: { label: "Today", icon: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg>` },
   orders: { label: "Orders", icon: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>` },
   callbacks: { label: "Callbacks", icon: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>` },
-  test: { label: "Talk to Riya", icon: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>` },
+  test: { label: "Practice call", icon: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>` },
   agent: { label: "Agent setup", icon: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>` },
   menu: { label: "Menu", icon: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M17 3c-2 0-3 2-3 6s1 4 3 4v8"/></svg>` },
   calls: { label: "Call log", icon: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>` },
@@ -166,7 +167,7 @@ function render() {
         <label class="row"><input type="checkbox" name="r.pickup" ${r.pickup ? "checked" : ""}> Counter pickup</label>
         <label class="row"><input type="checkbox" name="r.delivery" ${r.delivery ? "checked" : ""}> Delivery</label>
         <div class="two"><label>Highest floor served<input type="number" min="0" max="200" name="r.maxFloor" value="${r.maxFloor}"></label><label>Basements served<input type="number" min="0" max="5" name="r.basements" value="${r.basements}"></label></div>
-        <p class="muted sm">Riya delivers to ${esc(servedText(r))}, and refuses every other floor.</p>
+        <p class="muted sm">The agent delivers to ${esc(servedText(r))}, and refuses every other floor.</p>
         <div class="two"><label>Opens<input type="time" name="r.openFrom" value="${r.openFrom}"></label><label>Closes<input type="time" name="r.openTo" value="${r.openTo}"></label></div>
         <div class="two"><label>Minimum order (₹)<input type="number" min="0" name="r.minOrder" value="${r.minOrder}"></label><label>Most of one item<input type="number" min="1" max="200" name="r.maxQty" value="${r.maxQty}"></label></div>
         <label>Payment line<input name="r.payment" value="${esc(r.payment)}"></label>
@@ -191,11 +192,11 @@ function render() {
         <label>Send orders to (POS or Google Apps Script web app URL)<input name="posWebhook" value="${esc(i.posWebhook)}" placeholder="https://…"></label>
         <p class="muted sm">Each order and callback is sent as JSON with type "order" or "callback".</p>
         <label>Live phone order feed (JSON URL)<input name="feedUrl" value="${esc(i.feedUrl)}" placeholder="https://…"></label>
-        <p class="muted sm">Riya Desk checks this link every 20 seconds and shows new phone orders here.</p>
+        <p class="muted sm">Autocall checks this link every 20 seconds and shows new phone orders here.</p>
       </fieldset>
       <button class="btn pri big">Save settings</button></form>
       <h2>Your data</h2><div class="acts"><button class="btn" data-act="export">Export backup</button><button class="btn" data-act="import">Import backup</button><button class="btn ghost" data-act="clear">Clear orders and calls</button></div>
-      <p class="muted sm">Autocall Riya Desk · plan: ${esc(S.plan)} · build ${APP_VERSION} · <a href="#" data-act="check-update">Check for updates</a></p>`;
+      <p class="muted sm">Autocall · plan: ${esc(S.plan)} · build ${APP_VERSION} · <a href="#" data-act="check-update">Check for updates</a></p>`;
     },
   };
   v.innerHTML = R[view]();
@@ -225,9 +226,9 @@ document.addEventListener("click", (e) => {
   if (act === "clear") { if (!confirm("Clear all orders, callbacks and calls on this device?")) return; S.orders = []; S.callbacks = []; S.calls = []; }
   if (act === "export") {
     const json = JSON.stringify({ ...S, integrations: { ...S.integrations, anthropicKey: "" } }, null, 2);
-    if (window.RiyaNative?.share) { window.RiyaNative.share("riya-desk-backup.json", json); return; }
+    if (window.AutocallNative?.share) { window.AutocallNative.share("autocall-backup.json", json); return; }
     const blob = new Blob([json], { type: "application/json" });
-    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "riya-desk-backup.json"; a.click();
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "autocall-backup.json"; a.click();
     return;
   }
   if (act === "import") {
@@ -258,7 +259,7 @@ document.addEventListener("submit", (e) => {
       const [g, k] = el.name.split(".");
       map[g][k] = el.type === "checkbox" ? el.checked : el.type === "number" ? Math.max(Number(el.min || 0), Number(el.value) || 0) : fd.get(el.name);
     }
-    save(); render(); toast("Saved. Riya uses this on the next call.");
+    save(); render(); toast("Saved. The agent uses this on the next call.");
   }
   if (e.target.id === "setform") {
     e.preventDefault();
@@ -272,7 +273,7 @@ window.addEventListener("hashchange", () => { const h = location.hash.slice(1); 
 
 // ---------------- practice call ----------------
 let call = null;
-const native = window.RiyaNative;
+const native = window.AutocallNative;
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 function speak(text) {
   if (!$("#speak")?.checked) return;
@@ -350,14 +351,14 @@ function bindTest() {
     $("#mic").classList.add("live");
     if (native?.listen) { native.listen(lang); return; }
     const r = new SR(); r.lang = lang; r.interimResults = false;
-    r.onresult = (ev) => window.__riyaHeard(ev.results[0][0].transcript);
-    r.onerror = (ev) => window.__riyaListenError(ev.error);
+    r.onresult = (ev) => window.__acHeard(ev.results[0][0].transcript);
+    r.onerror = (ev) => window.__acListenError(ev.error);
     r.onend = () => $("#mic")?.classList.remove("live");
     r.start();
   };
 }
-window.__riyaHeard = (t) => { $("#mic")?.classList.remove("live"); callerSays(t); };
-window.__riyaListenError = (m) => { $("#mic")?.classList.remove("live"); toast(m === "not-allowed" || m === "permission" ? "Microphone permission is off" : "Didn't catch that. Try again or type."); };
+window.__acHeard = (t) => { $("#mic")?.classList.remove("live"); callerSays(t); };
+window.__acListenError = (m) => { $("#mic")?.classList.remove("live"); toast(m === "not-allowed" || m === "permission" ? "Microphone permission is off" : "Didn't catch that. Try again or type."); };
 
 // ---------------- live phone feed ----------------
 let feedTimer = null;

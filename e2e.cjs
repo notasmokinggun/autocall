@@ -17,6 +17,6 @@ const { _electron } = require('/opt/node-tools/node_modules/playwright');
     await p.screenshot({ path: `/home/user/riyadesk/shot-${name}-settings.png` });
   }
   console.log('errors:', errs);
-  console.log(await p.evaluate(()=>{const s=JSON.parse(localStorage.getItem('riyadesk.v1'));return s.orders.map(o=>o.number+' '+o.status+' '+o.floor+' '+o.total).join(' | ')}));
+  console.log(await p.evaluate(()=>{const s=JSON.parse(localStorage.getItem('autocall.v1'));return s.orders.map(o=>o.number+' '+o.status+' '+o.floor+' '+o.total).join(' | ')}));
   await app.close();
 })().catch(e=>{console.error(e);process.exit(1)});

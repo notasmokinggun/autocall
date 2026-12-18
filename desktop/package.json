@@ -1,10 +1,10 @@
 {
-  "name": "riya-desk",
-  "productName": "Riya Desk",
+  "name": "autocall",
+  "productName": "Autocall",
   "version": "1.0.0",
-  "description": "Riya Desk Console: orders, callbacks and setup for your AI phone agent",
+  "description": "Autocall Business: orders, callbacks and setup for your AI phone agent",
   "main": "main.cjs",
-  "author": "Riya Desk",
+  "author": "Autocall",
   "license": "UNLICENSED",
   "devDependencies": {
     "@electron/packager": "^20.3.1",

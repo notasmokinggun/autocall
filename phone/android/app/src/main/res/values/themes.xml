@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="Theme.Autocall" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:fontFamily">@font/hanken</item>
+        <item name="fontFamily">@font/hanken</item>
+        <item name="textAppearanceHeadlineLarge">@style/TextAppearance.Autocall.Sign.Large</item>
+        <item name="textAppearanceHeadlineMedium">@style/TextAppearance.Autocall.Sign</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.Autocall.Sign.Small</item>
         <item name="colorPrimary">@color/jc_primary</item>
         <item name="colorOnPrimary">@color/jc_on_primary</item>
         <item name="colorPrimaryContainer">@color/jc_primary_container</item>
@@ -35,7 +40,7 @@
         <item name="colorSurfaceInverse">@color/jc_inverse_surface</item>
         <item name="colorOnSurfaceInverse">@color/jc_inverse_on_surface</item>
         <item name="colorPrimaryInverse">@color/jc_inverse_primary</item>
-        <item name="android:statusBarColor">@color/jc_surface</item>
+        <item name="android:statusBarColor">#FFC81E</item>
         <item name="android:navigationBarColor">@color/jc_surface</item>
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:windowLightNavigationBar">true</item>
@@ -64,11 +69,22 @@
         <item name="iconTint">?attr/colorOnError</item>
     </style>
 
+    <!-- Painted-sign headlines, like the phone booth board. -->
+    <style name="TextAppearance.Autocall.Sign" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="android:fontFamily">@font/big_shoulders_extrabold</item>
+        <item name="fontFamily">@font/big_shoulders_extrabold</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textSize">34sp</item>
+        <item name="android:letterSpacing">0.01</item>
+    </style>
+    <style name="TextAppearance.Autocall.Sign.Large"><item name="android:textSize">44sp</item></style>
+    <style name="TextAppearance.Autocall.Sign.Small"><item name="android:textSize">28sp</item></style>
+
     <!-- Times and amounts line up in columns. -->
     <style name="TextAppearance.Autocall.Figures" parent="TextAppearance.Material3.LabelLarge">
         <item name="android:fontFeatureSettings">tnum</item>
     </style>
     <style name="TextAppearance.Autocall.Log" parent="TextAppearance.Material3.BodySmall">
-        <item name="android:fontFamily">monospace</item>
+        <item name="android:fontFamily">@font/martian_mono_medium</item>
     </style>
 </resources>

@@ -10,3 +10,5 @@ phone/config.local.properties
 *.keystore
 *.jks
 shot-*.png
+.claude/
+.impeccable/

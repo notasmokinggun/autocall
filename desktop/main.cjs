@@ -4,8 +4,8 @@ const path = require("path");
 function createWindow() {
   const win = new BrowserWindow({
     width: 1240, height: 820, minWidth: 380, minHeight: 560,
-    title: "Riya Desk",
-    backgroundColor: "#faf7f2",
+    title: "Autocall",
+    backgroundColor: "#F5F4EF",
     webPreferences: { contextIsolation: true, sandbox: true, nodeIntegration: false, spellcheck: false },
   });
   win.loadFile(path.join(__dirname, "ui", "index.html"));

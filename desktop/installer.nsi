@@ -1,8 +1,8 @@
 Unicode true
-!define APP "Riya Desk"
+!define APP "Autocall"
 Name "${APP}"
-OutFile "out\RiyaDesk-Setup-1.0.0.exe"
-InstallDir "$LOCALAPPDATA\Programs\RiyaDesk"
+OutFile "out\Autocall-Setup-1.0.0.exe"
+InstallDir "$LOCALAPPDATA\Programs\Autocall"
 RequestExecutionLevel user
 Icon "icon.ico"
 UninstallIcon "icon.ico"
@@ -13,20 +13,20 @@ UninstPage uninstConfirm
 UninstPage instfiles
 Section "Install"
   SetOutPath "$INSTDIR"
-  File /r "out\Riya Desk-win32-x64\*.*"
+  File /r "out\Autocall-win32-x64\*.*"
   WriteUninstaller "$INSTDIR\Uninstall.exe"
-  CreateShortCut "$SMPROGRAMS\Riya Desk.lnk" "$INSTDIR\RiyaDesk.exe"
-  CreateShortCut "$DESKTOP\Riya Desk.lnk" "$INSTDIR\RiyaDesk.exe"
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\RiyaDesk" "DisplayName" "Riya Desk"
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\RiyaDesk" "UninstallString" "$INSTDIR\Uninstall.exe"
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\RiyaDesk" "DisplayIcon" "$INSTDIR\RiyaDesk.exe"
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\RiyaDesk" "Publisher" "Riya Desk"
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\RiyaDesk" "DisplayVersion" "1.0.0"
-  Exec '"$INSTDIR\RiyaDesk.exe"'
+  CreateShortCut "$SMPROGRAMS\Autocall.lnk" "$INSTDIR\Autocall.exe"
+  CreateShortCut "$DESKTOP\Autocall.lnk" "$INSTDIR\Autocall.exe"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Autocall" "DisplayName" "Autocall"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Autocall" "UninstallString" "$INSTDIR\Uninstall.exe"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Autocall" "DisplayIcon" "$INSTDIR\Autocall.exe"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Autocall" "Publisher" "Autocall"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Autocall" "DisplayVersion" "1.0.0"
+  Exec '"$INSTDIR\Autocall.exe"'
 SectionEnd
 Section "Uninstall"
-  Delete "$SMPROGRAMS\Riya Desk.lnk"
-  Delete "$DESKTOP\Riya Desk.lnk"
+  Delete "$SMPROGRAMS\Autocall.lnk"
+  Delete "$DESKTOP\Autocall.lnk"
   RMDir /r "$INSTDIR"
-  DeleteRegKey HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\RiyaDesk"
+  DeleteRegKey HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Autocall"
 SectionEnd
