@@ -27,7 +27,7 @@ function seed() {
 let S;
 try { S = JSON.parse(localStorage.getItem(KEY)) || seed(); } catch { S = seed(); }
 S = Object.assign(seed(), S);
-const save = () => localStorage.setItem(KEY, JSON.stringify(S));
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { toast("Couldn't save on this device. Export a backup and clear old calls."); } };
 
 // ---------------- helpers ----------------
 const $ = (s, r = document) => r.querySelector(s);
@@ -52,15 +52,15 @@ async function pushWebhook(kind, payload) {
 
 // ---------------- updates ----------------
 const APP_VERSION = "1.0.0";
-const UPDATE_URL = "https://raw.githubusercontent.com/notasmokinggun/riyadesk/main/version.json";
-const RELEASES_URL = "https://github.com/notasmokinggun/riyadesk/releases/latest";
+const UPDATE_URL = "https://raw.githubusercontent.com/notasmokinggun/autocall/main/version.json";
+const RELEASES_URL = "https://github.com/notasmokinggun/autocall/releases/latest";
 function newer(a, b) { const x = a.split(".").map(Number), y = b.split(".").map(Number); for (let i = 0; i < 3; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return false; }
 async function checkUpdate(loud) {
   try {
     const r = await fetch(UPDATE_URL + "?t=" + Date.now(), { cache: "no-store" });
     const d = await r.json();
     if (d.version && newer(String(d.version), APP_VERSION)) {
-      const bar = $("#update"); bar.innerHTML = `Riya Desk ${esc(String(d.version))} is ready. <a href="${RELEASES_URL}" target="_blank" rel="noopener">Download the update</a>`; bar.hidden = false;
+      const bar = $("#update"); bar.innerHTML = `Autocall Riya Desk ${esc(String(d.version))} is ready. <a href="${RELEASES_URL}" target="_blank" rel="noopener">Download the update</a>`; bar.hidden = false;
     } else if (loud) toast("You're on the latest version");
   } catch { if (loud) toast("Couldn't check for updates right now"); }
 }
@@ -195,7 +195,7 @@ function render() {
       </fieldset>
       <button class="btn pri big">Save settings</button></form>
       <h2>Your data</h2><div class="acts"><button class="btn" data-act="export">Export backup</button><button class="btn" data-act="import">Import backup</button><button class="btn ghost" data-act="clear">Clear orders and calls</button></div>
-      <p class="muted sm">Riya Desk Console · plan: ${esc(S.plan)} · build ${APP_VERSION} · <a href="#" data-act="check-update">Check for updates</a></p>`;
+      <p class="muted sm">Autocall Riya Desk · plan: ${esc(S.plan)} · build ${APP_VERSION} · <a href="#" data-act="check-update">Check for updates</a></p>`;
     },
   };
   v.innerHTML = R[view]();
@@ -232,7 +232,7 @@ document.addEventListener("click", (e) => {
   }
   if (act === "import") {
     const inp = document.createElement("input"); inp.type = "file"; inp.accept = ".json,application/json";
-    inp.onchange = async () => { try { const d = JSON.parse(await inp.files[0].text()); const key = S.integrations.anthropicKey; S = Object.assign(seed(), d); S.integrations.anthropicKey = S.integrations.anthropicKey || key; save(); render(); toast("Backup imported"); } catch { toast("That file isn't a Riya Desk backup"); } };
+    inp.onchange = async () => { try { const d = JSON.parse(await inp.files[0].text()); const key = S.integrations.anthropicKey; S = Object.assign(seed(), d); S.integrations.anthropicKey = S.integrations.anthropicKey || key; save(); render(); toast("Backup imported"); } catch { toast("That file isn't an Autocall backup"); } };
     inp.click(); return;
   }
   save(); render();
@@ -256,7 +256,7 @@ document.addEventListener("submit", (e) => {
     const map = { b: S.business, a: S.agent, r: S.rules };
     for (const el of e.target.querySelectorAll("[name]")) {
       const [g, k] = el.name.split(".");
-      map[g][k] = el.type === "checkbox" ? el.checked : el.type === "number" ? Number(el.value) : fd.get(el.name);
+      map[g][k] = el.type === "checkbox" ? el.checked : el.type === "number" ? Math.max(Number(el.min || 0), Number(el.value) || 0) : fd.get(el.name);
     }
     save(); render(); toast("Saved. Riya uses this on the next call.");
   }
@@ -265,7 +265,7 @@ document.addEventListener("submit", (e) => {
     const fd = new FormData(e.target);
     for (const k of ["anthropicKey", "model", "posWebhook", "feedUrl"]) S.integrations[k] = String(fd.get(k) || "").trim();
     if (!S.integrations.model) S.integrations.model = MODEL_DEFAULT;
-    save(); render(); startFeed(); checkUpdate(false); setInterval(() => checkUpdate(false), 6 * 3600 * 1000); toast("Settings saved");
+    save(); render(); startFeed(); toast("Settings saved");
   }
 });
 window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (h in VIEWS) { view = h; endCall(true); render(); window.scrollTo(0, 0); } });

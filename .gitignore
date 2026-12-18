@@ -1,9 +1,12 @@
 node_modules/
 desktop/out/
 desktop/ui/
-android/build/
-android/assets/index.html
 app/dist/
+phone/android/build/
+phone/android/app/build/
+phone/android/.gradle/
+phone/android/local.properties
+phone/config.local.properties
 *.keystore
 *.jks
 shot-*.png

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- Setup files made by "Export setup", shared with another app. They never hold a key. -->
+    <cache-path name="exports" path="exports/" />
+</paths>

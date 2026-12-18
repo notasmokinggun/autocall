@@ -1,4 +1,4 @@
-name: Release
+name: Riya Desk (Mac and Windows)
 on:
   push:
     tags: ["v*"]
@@ -47,24 +47,9 @@ jobs:
       - run: cd desktop && npm ci && node pack.cjs && makensis installer.nsi
       - uses: actions/upload-artifact@v4
         with: { name: windows, path: desktop/out/*.exe }
-  android:
-    needs: console
-    runs-on: ubuntu-22.04
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with: { name: console, path: android/assets }
-      - run: sudo apt-get update && sudo apt-get install -y android-sdk android-sdk-platform-23 aapt zipalign apksigner dalvik-exchange openjdk-17-jdk-headless
-      - name: Restore signing key
-        env: { KEYSTORE_B64: "${{ secrets.ANDROID_KEYSTORE_B64 }}" }
-        run: if [ -n "$KEYSTORE_B64" ]; then echo "$KEYSTORE_B64" | base64 -d > android/riyadesk.keystore; fi
-      - run: cd android && bash build.sh
-        env: { KEYSTORE_PASS: "${{ secrets.ANDROID_KEYSTORE_PASS }}" }
-      - uses: actions/upload-artifact@v4
-        with: { name: android, path: android/build/RiyaDesk.apk }
   release:
     if: startsWith(github.ref, 'refs/tags/')
-    needs: [mac, windows, android]
+    needs: [mac, windows]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4

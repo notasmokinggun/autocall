@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Autocall" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/jc_primary</item>
+        <item name="colorOnPrimary">@color/jc_on_primary</item>
+        <item name="colorPrimaryContainer">@color/jc_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/jc_on_primary_container</item>
+        <item name="colorSecondary">@color/jc_secondary</item>
+        <item name="colorOnSecondary">@color/jc_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/jc_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/jc_on_secondary_container</item>
+        <item name="colorTertiary">@color/jc_tertiary</item>
+        <item name="colorOnTertiary">@color/jc_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/jc_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/jc_on_tertiary_container</item>
+        <item name="colorError">@color/jc_error</item>
+        <item name="colorOnError">@color/jc_on_error</item>
+        <item name="colorErrorContainer">@color/jc_error_container</item>
+        <item name="colorOnErrorContainer">@color/jc_on_error_container</item>
+        <item name="android:colorBackground">@color/jc_surface</item>
+        <item name="colorOnBackground">@color/jc_on_surface</item>
+        <item name="colorSurface">@color/jc_surface</item>
+        <item name="colorOnSurface">@color/jc_on_surface</item>
+        <item name="colorSurfaceVariant">@color/jc_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/jc_on_surface_variant</item>
+        <item name="colorOutline">@color/jc_outline</item>
+        <item name="colorOutlineVariant">@color/jc_outline_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/jc_surface_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/jc_surface_low</item>
+        <item name="colorSurfaceContainer">@color/jc_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/jc_surface_high</item>
+        <item name="colorSurfaceContainerHighest">@color/jc_surface_highest</item>
+        <item name="colorSurfaceDim">@color/jc_surface_dim</item>
+        <item name="colorSurfaceBright">@color/jc_surface_bright</item>
+        <item name="colorSurfaceInverse">@color/jc_inverse_surface</item>
+        <item name="colorOnSurfaceInverse">@color/jc_inverse_on_surface</item>
+        <item name="colorPrimaryInverse">@color/jc_inverse_primary</item>
+        <item name="android:statusBarColor">@color/jc_surface</item>
+        <item name="android:navigationBarColor">@color/jc_surface</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="materialButtonStyle">@style/Widget.Autocall.Button</item>
+        <item name="textInputStyle">@style/Widget.Material3.TextInputLayout.OutlinedBox</item>
+    </style>
+
+    <!-- Buttons answer a press by giving slightly, on top of Material's own ripple. -->
+    <style name="Widget.Autocall.Button" parent="Widget.Material3.Button">
+        <item name="android:stateListAnimator">@animator/press</item>
+        <item name="android:minHeight">52dp</item>
+    </style>
+    <style name="Widget.Autocall.Button.Tonal" parent="Widget.Material3.Button.TonalButton">
+        <item name="android:stateListAnimator">@animator/press</item>
+        <item name="android:minHeight">52dp</item>
+    </style>
+    <style name="Widget.Autocall.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:stateListAnimator">@animator/press</item>
+        <item name="android:minHeight">52dp</item>
+    </style>
+    <style name="Widget.Autocall.Button.Danger" parent="Widget.Material3.Button">
+        <item name="android:stateListAnimator">@animator/press</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="backgroundTint">?attr/colorError</item>
+        <item name="android:textColor">?attr/colorOnError</item>
+        <item name="iconTint">?attr/colorOnError</item>
+    </style>
+
+    <!-- Times and amounts line up in columns. -->
+    <style name="TextAppearance.Autocall.Figures" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:fontFeatureSettings">tnum</item>
+    </style>
+    <style name="TextAppearance.Autocall.Log" parent="TextAppearance.Material3.BodySmall">
+        <item name="android:fontFamily">monospace</item>
+    </style>
+</resources>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Autocall</string>
+    <string name="a11y_label">Autocall audio</string>
+    <string name="a11y_description">Lets Autocall hear callers during a phone call. Android only allows an app to use the microphone during a call when it has an accessibility service switched on. This service does not read the screen or act on other apps.</string>
+
+    <string name="settings">Settings</string>
+    <string name="back">Back</string>
+    <string name="save">Save</string>
+    <string name="auto_answer">Answer calls automatically</string>
+    <string name="try_it">Try it</string>
+    <string name="recent_calls">Recent calls</string>
+    <string name="no_calls_yet">No calls yet. Each call the assistant takes will be listed here, with what was ordered.</string>
+    <string name="show_log">Show activity log</string>
+    <string name="hide_log">Hide activity log</string>
+    <string name="what_was_said">What was said</string>
+    <string name="call_a_number">Call a number</string>
+    <string name="phone_number">Phone number</string>
+    <string name="call">Call</string>
+    <string name="open_autocall">Open Autocall</string>
+    <string name="menu">Menu</string>
+    <string name="orders">Orders</string>
+    <string name="add_item">Add an item</string>
+    <string name="import_from_pos">Import from POS</string>
+    <string name="menu_empty">The menu is empty. The assistant only sells what is on this list, so add every item with its price. Callers are not answered until there is at least one item.</string>
+    <string name="menu_intro">Tap an item to change its price, mark it sold out, or delete it. Saved on this phone.</string>
+    <string name="orders_empty">No orders today. Orders the assistant takes are saved here on the phone, even with no POS.</string>
+    <string name="orders_intro">Today\'s orders, newest first. Tap an order to mark it done.</string>
+    <string name="item_name">Name</string>
+    <string name="item_price">Price in rupees</string>
+    <string name="item_category">Category (optional)</string>
+    <string name="item_aliases">Other names callers use (optional)</string>
+    <string name="item_aliases_help">Comma separated, like: chai, cutting chai</string>
+    <string name="item_bulk_price">Price each for a bulk order (optional)</string>
+    <string name="item_bulk_qty">Bulk price from this many (optional)</string>
+    <string name="item_available">Available to order</string>
+    <string name="delete">Delete</string>
+    <string name="cancel">Cancel</string>
+</resources>

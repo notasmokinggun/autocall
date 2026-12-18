@@ -1,0 +1,357 @@
+<!--
+  AUTOCALL — PHONE ORDERS PANEL (optional POS sheet)
+  Included from index.html with one line just before the closing body tag
+  (see README: the include line for 'phone_panel').
+  Shows orders taken by the phone agent. Staff tap LOAD to pull one into
+  the current order, then press PLACE ORDER (PRINT) as usual.
+
+  Above the orders it lists the callers who were told "a staff member will call you
+  shortly" (the assistant could not help them itself), with the number and the reason.
+
+  Each card says whether the order is a pickup or a delivery (and where to),
+  and shows the number the call came from. An order staff are not sure of can be
+  marked CALL TO CONFIRM: it stays on the screen with the number to ring, until
+  it is loaded or rejected. Whether to call is always the staff's decision.
+-->
+<style>
+  #phone-orders { margin-bottom: 14px; }
+  #phone-orders.empty { display: none; }
+  .po-head {
+    display: flex; justify-content: space-between; align-items: center;
+    background: #000; color: #fff; padding: 7px 10px;
+    font-size: 0.65rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+  }
+  .po-head .po-count { color: #c9a84c; }
+  .po-card {
+    background: #fffbea; border: 1px solid #c9a84c; border-top: none;
+    padding: 10px 12px;
+  }
+  .po-card.fresh { animation: po-flash 1.2s ease-in-out 3; }
+  @keyframes po-flash { 50% { background: #ffe9a8; } }
+  .po-who { font-size: 0.8rem; font-weight: 700; }
+  .po-meta { font-size: 0.66rem; color: #666; margin-top: 1px; }
+  .po-items { font-size: 0.76rem; margin-top: 6px; line-height: 1.35; }
+  .po-notes { font-size: 0.7rem; color: #8a5a00; margin-top: 4px; font-style: italic; }
+  .po-where { display: inline-block; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.6px;
+    text-transform: uppercase; margin-top: 6px; padding: 3px 7px; border: 1px solid #000; }
+  .po-where.deliver { background: #000; color: #fff; }
+  .po-from { font-size: 0.66rem; color: #666; margin-top: 4px; }
+  .po-check { font-size: 0.66rem; color: #a33b00; margin-top: 4px; font-weight: 600; }
+  .po-card.calling { background: #fff1e6; border-color: #c2571a; }
+  .po-call { margin-top: 8px; padding: 7px 9px; background: #fff; border: 1px solid #c2571a;
+    font-size: 0.72rem; line-height: 1.5; }
+  .po-call b { display: block; font-size: 0.62rem; letter-spacing: 0.8px; text-transform: uppercase; color: #c2571a; }
+  .po-call a { color: #000; font-weight: 700; font-size: 0.95rem; text-decoration: none; white-space: nowrap; }
+  .po-call span { color: #666; font-size: 0.66rem; }
+  .po-ask { margin-top: 8px; font-size: 0.7rem; font-weight: 600; }
+  .po-head.owed { background: #c2571a; }
+  .po-head.owed .po-count { color: #fff; }
+  .po-card.owed { background: #fff1e6; border-color: #c2571a; }
+  .po-why { font-size: 0.76rem; margin-top: 6px; line-height: 1.35; }
+  .po-done { flex: 1 1 100%; background: #000; color: #fff; border: 1px solid #000; }
+  .po-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 9px; }
+  .po-actions button {
+    font-family: 'Inter', sans-serif; font-size: 0.64rem; font-weight: 700;
+    letter-spacing: 0.8px; text-transform: uppercase; cursor: pointer; padding: 7px 8px;
+  }
+  .po-load { flex: 2 1 40%; background: #000; color: #fff; border: 1px solid #000; }
+  .po-callback { flex: 1 1 25%; background: #fff; color: #c2571a; border: 1px solid #c2571a; }
+  .po-dismiss, .po-back { flex: 1 1 20%; background: #fff; color: #666; border: 1px solid #ccc; }
+  .po-actions button:disabled { opacity: 0.5; cursor: not-allowed; }
+  #po-loaded-note {
+    display: none; font-size: 0.66rem; color: #0a7d32; font-weight: 700;
+    background: #e6f7ea; padding: 6px 10px; margin-bottom: 10px;
+  }
+  #po-loaded-note a { color: #0a7d32; margin-left: 8px; cursor: pointer; text-decoration: underline; }
+  @media print { #phone-orders, #po-loaded-note { display: none !important; } }
+</style>
+
+<script>
+  (function () {
+    const POLL_MS = 10000;
+    // true: a delivery order is loaded as "Priya (Floor 3)", so the floor prints on the bill.
+    const FLOOR_ON_BILL = true;
+    let seenIds = new Set();
+    let firstLoad = true;
+    let busy = false;
+    let lastLoaded = null; // { id, name }
+    let lastOrders = [];
+    let lastCallbacks = [];
+    let seenCallbacks = new Set();
+    let asking = null;     // id of the order whose "reject?" question is showing
+
+    // Build the panel at the top of the cart column.
+    const cartSection = document.getElementById('cart-section');
+    if (!cartSection) return;
+    const panel = document.createElement('div');
+    panel.id = 'phone-orders';
+    panel.className = 'empty';
+    const note = document.createElement('div');
+    note.id = 'po-loaded-note';
+    cartSection.insertBefore(note, cartSection.firstChild);
+    cartSection.insertBefore(panel, note);
+
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, c => (
+        { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function beep() {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new Ctx();
+        [880, 1175].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.frequency.value = freq;
+          gain.gain.value = 0.15;
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.18);
+          osc.stop(ctx.currentTime + i * 0.18 + 0.15);
+        });
+        setTimeout(() => ctx.close(), 800);
+      } catch (e) { /* sound is optional */ }
+    }
+
+    /** A phone number as people read one: 98765 43210. */
+    function shown(n) {
+      const d = String(n || '').replace(/[^0-9]/g, '');
+      return d.length === 10 ? d.slice(0, 5) + ' ' + d.slice(5) : d;
+    }
+    function real(n) { return String(n || '').replace(/[^0-9]/g, '').length >= 10; }
+
+    /** "Deliver to floor 3", "Counter pickup", or nothing for an order that does not say. */
+    function where(o) {
+      if (o.handover === 'DELIVERY') {
+        const f = String(o.floor || '');
+        return 'Deliver to ' + (/^[0-9]+$/.test(f) ? 'floor ' + f : (f === 'Ground' ? 'ground floor' : (f || 'the customer')));
+      }
+      return o.handover === 'PICKUP' ? 'Counter pickup' : '';
+    }
+
+    /** The numbers staff can ring: the one the customer asked for, then the one they called from. */
+    function numbers(o) {
+      const list = [];
+      if (real(o.phone)) list.push({ n: o.phone, what: real(o.calledFrom) && shown(o.calledFrom) !== shown(o.phone) ? 'contact number they gave' : '' });
+      if (real(o.calledFrom) && shown(o.calledFrom) !== shown(o.phone)) list.push({ n: o.calledFrom, what: 'number they called from' });
+      return list;
+    }
+
+    /** The callers who were promised a call back, each with the number and what it is about. */
+    function callbacksHtml(list, freshIds) {
+      if (!list.length) return '';
+      return '<div class="po-head owed"><span>Call back</span><span class="po-count">' + list.length + ' to ring</span></div>' +
+        list.map(c => {
+          const t = c.time ? new Date(c.time).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true }) : '';
+          const nums = numbers(c);
+          return '<div class="po-card owed' + (freshIds.indexOf(c.id) >= 0 ? ' fresh' : '') + '">' +
+            '<div class="po-who">' + esc(c.name) + '</div>' +
+            '<div class="po-meta">' + esc(t) + ' · told a staff member will call</div>' +
+            '<div class="po-why">' + esc(c.reason) + '</div>' +
+            '<div class="po-call"><b>Ring them</b>' +
+            (nums.length
+              ? nums.map(x => '<a href="tel:' + esc(String(x.n).replace(/[^0-9]/g, '')) + '">' + esc(shown(x.n)) + '</a>' +
+                  (x.what ? ' <span>' + esc(x.what) + '</span>' : '')).join('<br>')
+              : 'No number: the calling number was hidden and none was given.') +
+            '</div>' +
+            '<div class="po-actions"><button class="po-done" data-id="' + esc(c.id) + '">Called · done</button></div></div>';
+        }).join('');
+    }
+
+    function render(orders, callbacks) {
+      orders = orders || lastOrders;
+      callbacks = callbacks || lastCallbacks;
+      lastOrders = orders;
+      lastCallbacks = callbacks;
+      const freshIds = orders.filter(o => !seenIds.has(o.id)).map(o => o.id);
+      const freshCalls = callbacks.filter(c => !seenCallbacks.has(c.id)).map(c => c.id);
+      if ((freshIds.length || freshCalls.length) && !firstLoad) beep();
+      firstLoad = false;
+      seenIds = new Set(orders.map(o => o.id));
+      seenCallbacks = new Set(callbacks.map(c => c.id));
+      if (asking && !orders.some(o => o.id === asking)) asking = null;
+
+      if (!orders.length && !callbacks.length) { panel.className = 'empty'; panel.innerHTML = ''; return; }
+      panel.className = '';
+      const owed = callbacksHtml(callbacks, freshCalls);
+      if (!orders.length) { panel.innerHTML = owed; wire(orders); return; }
+      const calling = orders.filter(o => o.callback).length;
+      panel.innerHTML = owed +
+        '<div class="po-head"><span>Phone Orders</span><span class="po-count">' + orders.length + ' waiting' +
+        (calling ? ' · ' + calling + ' to call' : '') + '</span></div>' +
+        orders.map(o => {
+          const t = o.time ? new Date(o.time).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true }) : '';
+          const fresh = freshIds.indexOf(o.id) >= 0 ? ' fresh' : '';
+          const phone = real(o.phone) ? ' · ' + esc(shown(o.phone)) : '';
+          const notes = o.notes ? '<div class="po-notes">Note: ' + esc(o.notes) + '</div>' : '';
+          const w = where(o);
+          const place = w ? '<div class="po-where' + (o.handover === 'DELIVERY' ? ' deliver' : '') + '">' + esc(w) + '</div>' : '';
+          const from = real(o.calledFrom) && shown(o.calledFrom) !== shown(o.phone)
+            ? '<div class="po-from">Called from ' + esc(shown(o.calledFrom)) + '</div>' : '';
+          const check = (o.check || []).length ? '<div class="po-check">Check: ' + esc(o.check.join(' · ')) + '</div>' : '';
+          const id = esc(o.id);
+
+          let call = '';
+          if (o.callback) {
+            const list = numbers(o);
+            call = '<div class="po-call"><b>Call the customer to confirm</b>' +
+              (list.length
+                ? list.map(x => '<a href="tel:' + esc(String(x.n).replace(/[^0-9]/g, '')) + '">' + esc(shown(x.n)) + '</a>' +
+                    (x.what ? ' <span>' + esc(x.what) + '</span>' : '')).join('<br>')
+                : 'No number to call: the calling number was hidden and none was given.') +
+              '</div>';
+          }
+
+          let actions;
+          if (asking === o.id) {
+            actions = '<div class="po-ask">Reject this order? It will not be made.</div><div class="po-actions">' +
+              (o.callback ? '' : '<button class="po-callback" data-id="' + id + '">Call to confirm first</button>') +
+              '<button class="po-dismiss" data-id="' + id + '" data-sure="1">Reject</button>' +
+              '<button class="po-back" data-id="' + id + '" data-keep="1">Keep</button></div>';
+          } else if (o.callback) {
+            actions = '<div class="po-actions">' +
+              '<button class="po-load" data-id="' + id + '">Confirmed · load</button>' +
+              '<button class="po-dismiss" data-id="' + id + '" data-sure="1">Reject</button>' +
+              '<button class="po-back" data-id="' + id + '">Undo</button></div>';
+          } else {
+            actions = '<div class="po-actions">' +
+              '<button class="po-load" data-id="' + id + '">Load into order</button>' +
+              '<button class="po-callback" data-id="' + id + '">Call to confirm</button>' +
+              '<button class="po-dismiss" data-id="' + id + '">Reject</button></div>';
+          }
+
+          return '<div class="po-card' + fresh + (o.callback ? ' calling' : '') + '">' +
+            '<div class="po-who">' + esc(o.name) + phone + '</div>' +
+            '<div class="po-meta">' + esc(t) + ' · quoted ₹' + esc(o.total) + '</div>' +
+            place +
+            '<div class="po-items">' + esc(o.itemsText) + '</div>' +
+            notes + from + check + call + actions + '</div>';
+        }).join('');
+
+      wire(orders);
+    }
+
+    function wire(orders) {
+      const find = b => orders.find(o => o.id === b.dataset.id);
+      panel.querySelectorAll('.po-done').forEach(b => b.onclick = () => {
+        if (busy) return;
+        busy = true; b.disabled = true;
+        google.script.run
+          .withSuccessHandler(() => { busy = false; refresh(); })
+          .withFailureHandler(err => { busy = false; alert('Could not update: ' + err.message); refresh(); })
+          .setPhoneCallbackDone(b.dataset.id);
+      });
+      panel.querySelectorAll('.po-load').forEach(b => b.onclick = () => loadOrder(find(b), b));
+      panel.querySelectorAll('.po-callback').forEach(b => b.onclick = () => setStatus(find(b), b, 'CALLBACK'));
+      panel.querySelectorAll('.po-back').forEach(b => b.onclick = () => {
+        if (b.dataset.keep) { asking = null; render(); } else setStatus(find(b), b, 'PENDING');
+      });
+      panel.querySelectorAll('.po-dismiss').forEach(b => b.onclick = () => {
+        // The first tap asks; the answer can be to ring the customer instead.
+        if (!b.dataset.sure) { asking = b.dataset.id; render(); return; }
+        setStatus(find(b), b, 'DISMISSED');
+      });
+    }
+
+    function refresh() {
+      if (busy || document.hidden) return;
+      google.script.run
+        .withSuccessHandler(orders => render(orders || [], lastCallbacks))
+        .withFailureHandler(() => {})
+        .getPendingPhoneOrders();
+      google.script.run
+        .withSuccessHandler(list => render(lastOrders, list || []))
+        .withFailureHandler(() => {})
+        .getPendingPhoneCallbacks();
+    }
+
+    function loadOrder(order, btn) {
+      if (!order || busy) return;
+      if (Object.keys(cart).length > 0 &&
+          !confirm('Replace the current order with the phone order from ' + order.name + '?')) return;
+
+      busy = true; btn.disabled = true; btn.innerText = 'Loading...';
+      google.script.run
+        .withSuccessHandler(ok => {
+          busy = false;
+          if (!ok) { alert('That phone order was already taken on another screen, or the caller cancelled it.'); refresh(); return; }
+          // The server sends the order as it stands now: the caller may have changed
+          // it in the seconds since this list last refreshed.
+          if (ok.items) order = {
+            id: order.id, name: ok.name, phone: ok.phone, items: ok.items,
+            handover: ok.handover, floor: ok.floor, notes: ok.notes
+          };
+
+          const missing = [];
+          cart = {};
+          (order.items || []).forEach(it => {
+            if (findMenuItem(it.name)) cart[it.name] = Number(it.qty) || 1;
+            else missing.push(it.name + ' x' + it.qty);
+          });
+          // A delivery carries its floor in the name, so it is on the printed bill for
+          // whoever takes the order up. Set FLOOR_ON_BILL to false to keep the name bare.
+          const w = where(order);
+          const person = order.name && order.name !== 'Guest' ? order.name : '';
+          const floorTag = FLOOR_ON_BILL && order.handover === 'DELIVERY'
+            ? (/^[0-9]+$/.test(String(order.floor || '')) ? 'Floor ' + order.floor : String(order.floor || 'Delivery')) : '';
+          document.getElementById('cust-name').value = floorTag ? (person ? person + ' (' + floorTag + ')' : floorTag) : person;
+          document.getElementById('cust-phone').value = real(order.phone) ? String(order.phone).replace(/[^0-9]/g, '') : '';
+          updateUI();
+
+          lastLoaded = { id: order.id, name: order.name };
+          note.innerHTML = 'Phone order from ' + esc(order.name) + ' loaded' + (w ? ' · <b>' + esc(w.toUpperCase()) + '</b>' : '') +
+            (order.notes ? ' · Note: ' + esc(order.notes) : '') + '. Check it, then press Place Order.' +
+            '<a id="po-undo">Put back</a>';
+          note.style.display = 'block';
+          document.getElementById('po-undo').onclick = undoLoad;
+
+          if (missing.length) alert('These items are not on the menu any more and were skipped:\n' + missing.join('\n'));
+          refresh();
+        })
+        .withFailureHandler(err => { busy = false; alert('Could not load the phone order: ' + err.message); refresh(); })
+        .setPhoneOrderStatus(order.id, 'LOADED');
+    }
+
+    function undoLoad() {
+      if (!lastLoaded || busy) return;
+      const id = lastLoaded.id;
+      busy = true;
+      google.script.run
+        .withSuccessHandler(() => {
+          busy = false; lastLoaded = null;
+          cart = {};
+          document.getElementById('cust-name').value = '';
+          document.getElementById('cust-phone').value = '';
+          updateUI();
+          note.style.display = 'none';
+          refresh();
+        })
+        .withFailureHandler(err => { busy = false; alert('Could not put it back: ' + err.message); })
+        .setPhoneOrderStatus(id, 'PENDING');
+    }
+
+    /** CALLBACK: staff will ring the customer. PENDING: undo that. DISMISSED: rejected. */
+    function setStatus(order, btn, status) {
+      if (!order || busy) return;
+      busy = true; btn.disabled = true;
+      google.script.run
+        .withSuccessHandler(ok => {
+          busy = false; asking = null;
+          if (!ok) alert('That phone order has already been taken on another screen, or the caller cancelled it.');
+          refresh();
+        })
+        .withFailureHandler(err => { busy = false; alert('Could not update the phone order: ' + err.message); refresh(); })
+        .setPhoneOrderStatus(order.id, status);
+    }
+
+    // Hide the "loaded" note once the order has been placed or the cart emptied.
+    setInterval(() => {
+      if (lastLoaded && Object.keys(cart).length === 0) { lastLoaded = null; note.style.display = 'none'; }
+    }, 1500);
+
+    refresh();
+    setInterval(refresh, POLL_MS);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+  })();
+</script>
+
