@@ -14,11 +14,11 @@
 :root{
   --paper:#f6f1e9;--paper-2:#efe7db;--ink:#1b1813;--ink-2:#4a4239;--muted:#6f655a;--line:#e2d8ca;
   --accent:#c2410c;--accent-ink:#fffaf5;--accent-soft:#fbe6d8;--deep:#123c3f;--deep-ink:#eaf4f2;--deep-muted:#a9c6c3;
-  --ease-out:cubic-bezier(0.23,1,0.32,1);
+  --ok:#2b7a3b;--ok-soft:#dcefdc;--ease-out:cubic-bezier(0.23,1,0.32,1);
   --display:'Bricolage',ui-sans-serif,system-ui,sans-serif;--body:'Figtree',ui-sans-serif,system-ui,sans-serif;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#14120f;--paper-2:#1c1915;--ink:#f3ede4;--ink-2:#d3c9bc;--muted:#a3988b;--line:#2e2924;--accent:#f0753a;--accent-ink:#1b0e06;--accent-soft:#3a2216;--deep:#0e2a2c;--deep-ink:#e6f2f0;--deep-muted:#93b5b1}}
-:root[data-theme="dark"]{--paper:#14120f;--paper-2:#1c1915;--ink:#f3ede4;--ink-2:#d3c9bc;--muted:#a3988b;--line:#2e2924;--accent:#f0753a;--accent-ink:#1b0e06;--accent-soft:#3a2216;--deep:#0e2a2c;--deep-ink:#e6f2f0;--deep-muted:#93b5b1}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#14120f;--paper-2:#1c1915;--ink:#f3ede4;--ink-2:#d3c9bc;--muted:#a3988b;--line:#2e2924;--accent:#f0753a;--accent-ink:#1b0e06;--accent-soft:#3a2216;--deep:#0e2a2c;--deep-ink:#e6f2f0;--deep-muted:#93b5b1;--ok:#7fd18b;--ok-soft:#173222}}
+:root[data-theme="dark"]{--paper:#14120f;--paper-2:#1c1915;--ink:#f3ede4;--ink-2:#d3c9bc;--muted:#a3988b;--line:#2e2924;--accent:#f0753a;--accent-ink:#1b0e06;--accent-soft:#3a2216;--deep:#0e2a2c;--deep-ink:#e6f2f0;--deep-muted:#93b5b1;--ok:#7fd18b;--ok-soft:#173222}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -39,7 +39,7 @@ h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-0.025em;text
 <body>
 <header>
 <div class="wrap" style="display:flex;align-items:center;justify-content:space-between;padding-top:20px;padding-bottom:20px">
-<a href="#" style="display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:750;font-size:21px;letter-spacing:-0.02em;text-decoration:none"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#c2410c"/><path d="M11 8.5h6.2c3.4 0 5.6 1.9 5.6 4.9 0 2.2-1.2 3.8-3.2 4.5l3.8 5.6h-3.6l-3.3-5.1H14v5.1h-3zM14 11.2v4.6h3c1.6 0 2.6-.9 2.6-2.3s-1-2.3-2.6-2.3z" fill="#fffaf5"/></svg>Autocall</a>
+<a href="#" style="display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:750;font-size:21px;letter-spacing:-0.02em;text-decoration:none"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#c2410c"/><path d="M10.5 24 16 8.5 21.5 24M12.6 18.5h6.8" fill="none" stroke="#fffaf5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Autocall</a>
 <nav style="display:flex;align-items:center;gap:22px;font-size:15px;font-weight:550"><a href="#how" class="hide-sm" style="text-decoration:none;color:var(--ink-2)">How it works</a><a href="#pricing" class="hide-sm" style="text-decoration:none;color:var(--ink-2)">Pricing</a><a href="#start" class="btn btn-pri" style="padding:10px 18px;font-size:15px">Book a setup call</a></nav>
 </div>
 <style>@media (max-width:640px){.hide-sm{display:none}}</style>
@@ -51,7 +51,7 @@ h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-0.025em;text
 <p style="margin:22px 0 0;font-size:15px;color:var(--muted)">Autocall Phone for small shops, Riya Desk for larger businesses. One monthly fee either way.</p>
 </div>
 <div class="call" aria-label="Example phone order">
-<div class="call-top"><span class="live"></span><span>Incoming call · Joy Cafe</span><span class="num" style="margin-left:auto">00:41</span></div>
+<div class="call-top"><span class="live"></span><span>Sample call · Joy Cafe</span><span class="num" style="margin-left:auto">00:41</span></div>
 <div class="b c" style="--d:0">Hi, do cold coffee aur ek veg sandwich milega?</div>
 <div class="b r" style="--d:1">Haan ji. Counter se pickup karenge ya delivery chahiye?</div>
 <div class="b c" style="--d:2">Third floor pe bhej do.</div>
@@ -63,15 +63,14 @@ h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-0.025em;text
 <style>
 .call{background:var(--paper-2);border:1px solid var(--line);border-radius:28px;padding:18px;display:flex;flex-direction:column;gap:8px;box-shadow:0 24px 48px -24px rgba(60,35,10,.28)}
 .call-top{display:flex;align-items:center;gap:9px;font-size:13.5px;font-weight:600;color:var(--muted);padding:2px 6px 8px}
-.live{width:8px;height:8px;border-radius:50%;background:#2f9e44;box-shadow:0 0 0 0 rgba(47,158,68,.5);animation:pulse 2s ease-out infinite}
-@keyframes pulse{to{box-shadow:0 0 0 8px rgba(47,158,68,0)}}
+.live{width:8px;height:8px;border-radius:50%;background:var(--ok)}
 .b{max-width:85%;padding:10px 15px;border-radius:18px;font-size:15.5px;line-height:1.45}
 .b.c{background:var(--paper);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:6px}
 .b.r{background:var(--accent);color:var(--accent-ink);align-self:flex-end;border-bottom-right-radius:6px}
-.tick{display:flex;align-items:center;gap:8px;align-self:center;margin-top:6px;font-size:14px;font-weight:650;color:#2b8a3e;background:color-mix(in oklab,#2f9e44 14%,transparent);padding:7px 13px;border-radius:999px}
+.tick{display:flex;align-items:center;gap:8px;align-self:center;margin-top:6px;font-size:14px;font-weight:650;color:var(--ok);background:var(--ok-soft);padding:7px 13px;border-radius:999px}
 .b,.tick{animation:bub 420ms var(--ease-out) both;animation-delay:calc(var(--d) * 520ms + 300ms)}
 @keyframes bub{from{opacity:0;transform:translateY(8px) scale(.98);filter:blur(2px)}}
-@media (prefers-reduced-motion:reduce){.b,.tick{animation:fade 200ms ease both;animation-delay:0ms}.live{animation:none}@keyframes fade{from{opacity:0}}}
+@media (prefers-reduced-motion:reduce){.b,.tick{animation:fade 200ms ease both;animation-delay:0ms}@keyframes fade{from{opacity:0}}}
 @media (max-width:860px){#hero{grid-template-columns:1fr!important;gap:40px!important;padding-top:24px!important}}
 </style>
 </header>
@@ -218,7 +217,7 @@ h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-0.025em;text
 .form{display:grid;gap:14px}
 .form label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--deep-muted)}
 .form input,.form select,.form textarea{font:inherit;font-size:16px;color:var(--deep-ink);background:color-mix(in oklab,var(--deep-ink) 8%,transparent);border:1px solid color-mix(in oklab,var(--deep-ink) 20%,transparent);border-radius:12px;padding:12px 14px;width:100%;caret-color:var(--accent);transition:border-color 160ms ease}
-.form select option{color:#1b1813}
+.form select option{color:#1b1813;background:#fffaf5}
 .form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:var(--accent)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media (max-width:860px){.start{grid-template-columns:1fr;gap:32px}.two{grid-template-columns:1fr}}
